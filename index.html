@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva - Guarulhos Sul</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; padding:0;">
+
+<!-- Bloco de Contagem Regressiva Guarulhos Sul - Dois Lados -->
+<div style="background:#f5f9ff; padding:25px 15px; text-align:center; width:100%; max-width:100%; margin:0 auto; box-shadow:0 3px 6px rgba(0,0,0,0.12);">
+  
+  <!-- Texto principal -->
+  <h2 style="color:#004a99; font-family:'Segoe UI', sans-serif; font-size:22px; font-weight:bold; margin-bottom:8px;">
+    CONTAGEM REGRESSIVA DA GUARULHOS SUL
+  </h2>
+  <p style="font-family:'Segoe UI', sans-serif; font-size:15px; font-weight:bold; font-style:italic; color:#000; margin-bottom:20px;">
+    Preparando cada detalhe para alcançarmos grandes resultados. Rumo às provas e unidos para entregar o nosso melhor!
+  </p>
+
+  <!-- Container flex para SAEB e SARESP lado a lado -->
+  <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+    <!-- Bloco SAEB -->
+    <div style="flex:1; min-width:280px; text-align:center;">
+      <img src="https://midiasstoragesec.blob.core.windows.net/001/2025/08/saebdegsu.png" alt="SAEB" style="max-height:78px; margin-bottom:20px;">
+      <div id="contador-saeb" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; font-family:'Segoe UI', sans-serif;"></div>
+    </div>
+
+    <!-- Bloco SARESP -->
+    <div style="flex:1; min-width:280px; text-align:center;">
+      <img src="https://midiasstoragesec.blob.core.windows.net/001/2025/08/sarespdegsu.png" alt="SARESP" style="max-height:70px; margin-bottom:15px;">
+      <div id="contador-saresp" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; font-family:'Segoe UI', sans-serif;"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Espaço branco de separação -->
+<div style="height:40px; background:#fff;"></div>
+
+<script>
+// Função genérica para criar contadores
+function iniciarContador(dataEvento, elementoId) {
+  var data = new Date(dataEvento).getTime();
+
+  var x = setInterval(function() {
+    var agora = new Date().getTime();
+    var distancia = data - agora;
+
+    var dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+    var horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+    var segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+    document.getElementById(elementoId).innerHTML = `
+      <div style="background:#004a99; color:#fff; padding:10px 14px; border-radius:10px; font-size:18px; min-width:70px; text-align:center;">
+        ${dias}<br><span style="font-size:13px;">Dias</span>
+      </div>
+      <div style="background:#005cbf; color:#fff; padding:10px 14px; border-radius:10px; font-size:18px; min-width:70px; text-align:center;">
+        ${horas}<br><span style="font-size:13px;">Horas</span>
+      </div>
+      <div style="background:#007bff; color:#fff; padding:10px 14px; border-radius:10px; font-size:18px; min-width:70px; text-align:center;">
+        ${minutos}<br><span style="font-size:13px;">Minutos</span>
+      </div>
+      <div style="background:#3399ff; color:#fff; padding:10px 14px; border-radius:10px; font-size:18px; min-width:70px; text-align:center;">
+        ${segundos}<br><span style="font-size:13px;">Segundos</span>
+      </div>
+    `;
+
+    if (distancia < 0) {
+      clearInterval(x);
+      document.getElementById(elementoId).innerHTML = "<h3 style='color:#004a99;'>O evento começou!</h3>";
+    }
+  }, 1000);
+}
+
+// Inicializando os dois contadores
+iniciarContador("Oct 20, 2025 07:00:00", "contador-saeb");   // SAEB
+iniciarContador("Nov 03, 2025 07:00:00", "contador-saresp"); // SARESP
+</script>
+</body>
+</html>
